@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mau Gak Jadi Pacarku?</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#ffb8c6,#ffd6e0,#ffe8ee,#fff5f7);font-family:'Segoe UI',sans-serif;overflow-y:auto;padding:15px 0}
+        .bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+        .bg span{position:absolute;animation:jatuh linear infinite;opacity:.8;border-radius:50% 50% 50% 0}
+        @keyframes jatuh{0%{transform:translateY(-10vh) rotate(0deg);opacity:.9}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+        .card{background:rgba(255,255,255,.92);border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 12px 40px rgba(255,107,129,.18);max-width:400px;width:90%;z-index:10;position:relative;min-height:280px;border:1px solid rgba(255,182,193,.3);margin:0 auto}
+        .card.in{animation:in .6s cubic-bezier(.68,-.55,.27,1.55) forwards,float 3s ease-in-out .6s infinite}
+        @keyframes in{0%{transform:translateY(80vh) scale(.4);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+        .ic{display:inline-block;animation:pulse 1.5s infinite;margin-bottom:4px}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+        .ic-b{width:42px;height:42px;background:radial-gradient(circle,#ffb8c6 20%,#ff6b81 60%,#ff4757 100%);border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:relative}
+        .ic-b::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;background:#ffe066;border-radius:50%}
+        .ic-k{width:36px;height:28px;background:#c4b5e0;border-radius:6px;position:relative}
+        .ic-k::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:16px;height:16px;border:4px solid #c4b5e0;border-radius:50%;background:0}
+        .ic-gift{width:50px;height:45px;position:relative;display:inline-block}
+        .ic-gift-body{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:44px;height:28px;background:linear-gradient(135deg,#ff6b81,#ff4757);border-radius:0 0 6px 6px}
+        .ic-gift-lid{position:absolute;top:0;left:50%;transform:translateX(-50%);width:48px;height:14px;background:linear-gradient(135deg,#ff8fa3,#ff6b81);border-radius:4px 4px 0 0}
+        .ic-gift-ribbon-v{position:absolute;top:0;left:50%;transform:translateX(-50%);width:3px;height:42px;background:rgba(255,255,255,.6);border-radius:2px;z-index:2}
+        .ic-gift-bow{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:3}
+        .ic-gift-bow::before,.ic-gift-bow::after{content:'';position:absolute;top:0;width:10px;height:8px;background:#ff4757;border-radius:50%}
+        .ic-gift-bow::before{left:-10px;transform:rotate(-30deg)}
+        .ic-gift-bow::after{right:-10px;transform:rotate(30deg)}
+        .ic-ho{font-size:32px;color:#ff4757;line-height:1;display:inline-block}
+        .ic-ho::before{content:'♡'}.ic-ho::after{display:none}
+        .ic-hf{font-size:32px;color:#ff4757;line-height:1;display:inline-block}
+        .ic-hf::before{content:'❤'}.ic-hf::after{display:none}
+        h1{color:#d6336c;font-size:19px;margin:5px 0}
+        p{color:#666;font-size:13px;line-height:1.5;margin-bottom:12px}
+        input{width:100%;padding:10px 14px;border:2px solid #ffb8c6;border-radius:50px;font-size:14px;outline:none;text-align:center;background:#fff5f7;margin-bottom:10px;transition:.3s}
+        input:focus{border-color:#ff6b81;box-shadow:0 0 15px rgba(255,107,129,.2)}
+        .btn{display:inline-block;padding:10px 22px;border:none;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;user-select:none}
+        .btn-p{background:linear-gradient(135deg,#ff6b81,#ff4757);color:#fff;box-shadow:0 5px 15px rgba(255,71,87,.3)}
+        .btn-p:hover{transform:translateY(-2px) scale(1.03)}
+        .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:210px;margin:0 auto 8px}
+        .kp button{padding:9px;border-radius:11px;font-size:15px;font-weight:700;border:2px solid #e8d5f5;cursor:pointer;background:rgba(255,255,255,.6);color:#7b6b8a}
+        .kp button.blur{filter:blur(6px);pointer-events:none;background:rgba(230,220,240,.5)}
+        .kp button.ok{filter:none;background:linear-gradient(135deg,#c4b5e0,#a78bfa);color:#fff;border:none;font-size:17px}
+        .kp button:active:not(.blur){transform:scale(.9)}
+        .pw{font-size:20px;letter-spacing:5px;color:#d6336c;margin-bottom:6px;min-height:26px}
+        .kw{position:relative;width:130px;height:130px;margin:0 auto 8px;cursor:pointer}
+        .kt{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:70px;height:18px;background:linear-gradient(135deg,#ff8fa3,#ff6b81);border-radius:3px 3px 0 0;z-index:3;transition:.8s cubic-bezier(.34,1.56,.64,1)}
+        .kt.up{transform:translateX(-50%) translateY(-60px) rotate(-15deg)}
+        .kb{position:absolute;top:28px;left:50%;transform:translateX(-50%);width:70px;height:50px;background:linear-gradient(135deg,#ff6b81,#ff4757);border-radius:0 0 5px 5px;z-index:2}
+        .kv{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:2px;height:68px;background:rgba(255,255,255,.4);z-index:4;border-radius:2px}
+        .ki{position:absolute;top:32px;left:50%;transform:translateX(-50%) scale(0);z-index:1;transition:.6s .4s cubic-bezier(.34,1.56,.64,1)}
+        .ki.on{transform:translateX(-50%) scale(1)}
+        .blink{color:#d6336c;font-size:10px;margin-top:3px;animation:blink 1s infinite}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+        .full{max-width:100%;width:100%;min-height:100vh;overflow-y:auto;padding:25px 20px 40px;text-align:center;line-height:1.6;background:rgba(255,255,255,.92);border-radius:0}
+        .full h1{text-align:center;margin-bottom:6px}
+        .full .isi{color:#555;font-size:13.5px;line-height:2;text-align:left;max-width:500px;margin:0 auto}
+        .full .isi strong{color:#d6336c}
+        .full::-webkit-scrollbar{width:4px}
+        .full::-webkit-scrollbar-thumb{background:#ffb8c6;border-radius:10px}
+        .dv{text-align:center;margin:5px 0;color:#ffb8c6;font-size:12px}
+        .sp{position:fixed;pointer-events:none;animation:sa .8s ease-out forwards;z-index:200}
+        @keyframes sa{0%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(0) translateY(-60px)}}
+        .sp-s{width:14px;height:14px;background:#ffc048;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+        .sp-d{width:9px;height:9px;background:#ff6b81;border-radius:50%}
+        .ct{font-size:10px;color:#ff6b81;margin-top:4px;display:none}.ct.show{display:block}
+        .tb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative;min-height:42px;margin-top:10px}
+        .btn-w{background:rgba(255,255,255,.5);color:#b0a0c0;border:2px solid #c4b5e0;box-shadow:0 0 10px rgba(180,160,220,.2);padding:9px 20px;border-radius:50px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.2s;user-select:none}
+        @media(max-width:480px){.card{padding:16px 11px;min-height:240px}h1{font-size:17px}.btn{padding:8px 18px;font-size:13px}.kp button{padding:8px;font-size:14px}.full{padding:18px 12px 30px}.full .isi{font-size:12px}}
+    </style>
+</head>
+<body>
+    <div class="bg" id="bg"></div>
+    <div class="card in" id="c1"><div class="ic ic-b"></div><h1>Psst... Hai Kamu!</h1><p>Aku mau kasih sesuatu nih...<br>Tapi ada kode rahasia dulu ya</p><button class="btn btn-p" onclick="go(2)">Buka Kode Rahasia</button></div>
+    <div class="card" id="c2" style="display:none"><div class="ic ic-k"></div><h1>Masukin Kode Dulu!</h1><p>Klik tombol urut <strong>1-10</strong></p><div class="pw" id="pw"></div><div class="kp" id="kp"></div><p class="ct" id="ct">⚠️ Salah urutan! Coba lagi...</p></div>
+    <div class="card" id="cu" style="display:none"><div class="ic ic-gift"><div class="ic-gift-lid"></div><div class="ic-gift-ribbon-v"></div><div class="ic-gift-bow"></div><div class="ic-gift-body"></div></div><h1>Oops! Belum Berhasil?</h1><p>Gapapa, masukin umur kamu aja...</p><input type="number" id="umur" placeholder="Umur kamu berapa?" min="1" max="100" autocomplete="off"><button class="btn btn-p" onclick="ckUmur()">Lanjut</button></div>
+    <div class="card" id="ck" style="display:none"><h1>Ini dia...</h1><p id="pk">Klik kadonya buat buka!</p><div class="kw" onclick="buka()"><div class="kt" id="kt"></div><div class="kv"></div><div class="kb"></div><div class="ki" id="ki"><div class="ic ic-hf"></div></div></div><p class="blink" id="bl">👆 Klik kadonya!</p></div>
+    <div class="card" id="cn" style="display:none"><div class="ic ic-ho"></div><h1>Mau Tahu Isinya?</h1><p>Tulis nama kamu dulu ya...</p><input type="text" id="nama" placeholder="Nama lengkap kamu..." maxlength="40" autocomplete="off"><button class="btn btn-p" onclick="goU()">Lihat Ucapannya!</button></div>
+    <div class="full" id="cu2" style="display:none"><h1 id="ju">Untuk Kamu...</h1><div class="isi" id="isi"></div><div class="dv">━ ♡ ━</div><p style="text-align:center;color:#d6336c;font-size:15px;font-weight:700;margin:8px 0">Mau gak jadi pacarku? 🥺</p><div class="tb" id="tb"><button class="btn btn-p" onclick="mau()">💖 Mau Banget!</button><button class="btn-w" id="bt" onclick="gak()">Nggak...</button></div><p class="ct" id="ct2">Udah <span id="ht">0</span> kali nolak... 😏</p></div>
+    <div class="card" id="ms" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:300;max-width:340px"><div class="ic ic-ho" style="font-size:42px"></div><h1>YEAY! MAU! 🎉</h1><p style="color:#666;font-size:13px;line-height:1.5" id="ps"></p><button class="btn btn-p" onclick="rst()">💞 Peluk Virtual!</button></div>
+    <script>
+        function bbg(){const c=document.getElementById('bg'),b=document.createElement('span');const u=Math.random()*13+9;b.style.width=u+'px';b.style.height=u+'px';b.style.background='radial-gradient(circle,#ffb8c6 20%,#ff6b81 60%,#ff4757 100%)';b.style.left=Math.random()*100+'%';b.style.animationDuration=(Math.random()*5+5)+'s';c.appendChild(b);setTimeout(()=>b.remove(),8000)}
+        setInterval(bbg,400);for(let i=0;i<8;i++)setTimeout(bbg,i*200);
+        let u=1,g=0,nm='',um='',o=false,gt=0;
+        function go(id){['c1','c2','cu','ck','cn','cu2'].forEach(x=>document.getElementById(x).style.display='none');const c=document.getElementById('c'+id);c.style.display='block';c.classList.remove('in');void c.offsetWidth;c.classList.add('in');setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center'}),100);if(id==2)kp()}
+        function kp(){const k=document.getElementById('kp');k.innerHTML='';for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent=i;b.id='k'+i;b.onclick=()=>ta(i);k.appendChild(b)}const c=document.createElement('button');c.className='ok';c.textContent='OK';c.onclick=cp;k.appendChild(c);ub();document.getElementById('pw').textContent='';document.getElementById('ct').classList.remove('show');u=1;g=0}
+        function ta(a){if(a===u){document.getElementById('pw').textContent+='●';u++;ub();if(u>10){document.getElementById('pw').textContent='OK!';setTimeout(cp,400)}}else{document.getElementById('ct').classList.add('show');g++;if(g>=5)go('u')}}
+        function ub(){for(let i=1;i<=10;i++)document.getElementById('k'+i).classList.toggle('blur',i<u)}
+        function cp(){if(u>10)go('k');else{document.getElementById('ct').classList.add('show');g++;if(g>=5)go('u')}}
+        function ckUmur(){um=document.getElementById('umur').value.trim();if(!um||um<1||um>100){const i=document.getElementById('umur');i.style.borderColor='#ff4757';i.placeholder='⚠️ Masukin yang bener...';setTimeout(()=>{i.style.borderColor='#ffb8c6';i.placeholder='Umur kamu berapa?'},1500);return}go('k')}
+        function buka(){if(o)return;o=true;document.getElementById('kt').classList.add('up');document.getElementById('ki').classList.add('on');document.getElementById('bl').style.display='none';document.getElementById('pk').textContent='Yeay! Spesial buat kamu!';for(let i=0;i<25;i++)setTimeout(()=>{const s=document.createElement('span');s.className='sp '+(Math.random()<.5?'sp-s':'sp-d');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';document.body.appendChild(s);setTimeout(()=>s.remove(),800)},i*14);setTimeout(()=>go('n'),2000)}
+        function goU(){nm=document.getElementById('nama').value.trim();if(!nm){const i=document.getElementById('nama');i.style.borderColor='#ff4757';i.placeholder='⚠️ Nama kamu siapa?';setTimeout(()=>{i.style.borderColor='#ffb8c6';i.placeholder='Nama lengkap kamu...'},1500);return}
+        document.getElementById('cn').style.display='none';const c=document.getElementById('cu2');c.style.display='block';document.body.style.overflow='auto';c.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('ju').innerHTML=`Untuk <span style="color:#ff4757">${nm}</span>`;const th=um?2026-parseInt(um):'____';const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});document.getElementById('isi').innerHTML=`
+        <p>Hai <strong>${nm}</strong>... 🥰</p>
+        <p>Makasih udah mau buka ini. Aku cuma pengen kamu baca semuanya sampai habis ya...</p>
+        <div class="dv">🌸</div>
+        <p><strong>Kamu itu luar biasa.</strong> Iya, kamu. Bukan orang lain. Caramu ketawa, caramu ngomong, caramu peduli sama orang sekitar — hal-hal kecil yang mungkin kamu anggap biasa, tapi buat aku itu berarti banget.</p>
+        <p>Kamu punya senyum yang bisa bikin hari-hari aku lebih cerah. Kamu punya energi positif yang bikin orang di sekitar kamu nyaman. Dan kamu punya hati yang tulus — sesuatu yang langka banget di dunia ini.</p>
+        ${um?`<p>Di umur <strong>${um}</strong> tahun sekarang, aku yakin kamu bakal jadi orang yang makin hebat. Aku selalu percaya sama potensi kamu.</p>`:''}
+        <div class="dv">💫</div>
+        <p>Tapi... sejujurnya, aku gak cuma mau muji kamu.</p>
+        <p><strong>Aku dari dulu suka sama kamu.</strong></p>
+        <p>Iya, dari dulu. Mungkin kamu gak sadar, atau mungkin kamu pura-pura gak tau. Tapi setiap kali kita ketemu, setiap kali kamu senyum, setiap kali kamu cerita apa aja — aku selalu ngerasa ada yang beda.</p>
+        <p>Aku udah lama nyimpen ini sendiri. Kadang rasanya pengen banget ngomong, tapi selalu ada aja yang bikin aku mundur. Takut ngerusak pertemanan, takut kamu ilang, takut semuanya jadi aneh.</p>
+        <p>Tapi hari ini... aku memutuskan buat jujur. Karena aku capek cuma bisa jadi temen. Aku pengen lebih dari itu.</p>
+        <div class="dv">💌</div>
+        <p><strong>${nm}, aku suka sama kamu. Beneran.</strong> Bukan cuma karena kamu cantik/ganteng, bukan cuma karena kamu asik. Tapi karena kamu... kamu. Dengan segala keunikan dan kekuranganmu yang justru bikin kamu makin spesial di mata aku.</p>
+        <p>Aku gak maksa kamu buat jawab iya. Tapi aku cuma pengen kamu tau perasaan aku yang sebenarnya. Karena menyimpan ini sendiri udah cukup lama, dan aku pikir kamu berhak tau.</p>
+        <div class="dv">━ ♡ ━</div>
+        <p style="text-align:center;color:#d6336c;font-size:14px"><strong>Makasih udah baca sampai selesai, ${nm}.</strong></p>
+        <p style="text-align:center;color:#d6336c;font-size:14px">Apapun jawaban kamu nanti, aku bakal tetap hargai. Karena kamu tetap orang yang spesial buat aku.</p>
+        <p style="text-align:right;color:#d6336c;font-style:italic">— Dari aku,<br>yang dari dulu suka kamu<br>dan gak akan berhenti ✨</p>
+        <p style="text-align:center;color:#999;font-size:10px">💝 ${nm} · ${tgl} 💝</p>`;gt=0;document.getElementById('ht').textContent='0';document.getElementById('ct2').classList.remove('show');rbt();for(let i=0;i<25;i++)setTimeout(()=>{const s=document.createElement('span');s.className='sp '+(Math.random()<.5?'sp-s':'sp-d');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';document.body.appendChild(s);setTimeout(()=>s.remove(),800)},i*16)}
+        function mau(){document.getElementById('cu2').style.display='none';document.body.style.overflow='hidden';const m=document.getElementById('ms');m.style.display='block';document.getElementById('ps').innerHTML=`Terima kasih <strong>${nm}</strong> udah mau jadi pacar aku! 🥰<br>Mulai sekarang kita resmi pacaran ya! 💑<br><small>(Padahal udah coba nolak ${gt} kali 😂)</small>`;for(let i=0;i<35;i++)setTimeout(()=>{const s=document.createElement('span');s.className='sp '+(Math.random()<.5?'sp-s':'sp-d');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';document.body.appendChild(s);setTimeout(()=>s.remove(),800)},i*12)}
+        function gak(){gt++;document.getElementById('ht').textContent=gt;document.getElementById('ct2').classList.add('show');const b=document.getElementById('bt'),c=document.getElementById('tb');const cr=c.getBoundingClientRect(),br=b.getBoundingClientRect();b.style.position='absolute';b.style.left=Math.random()*(cr.width-br.width-8)+'px';b.style.top=Math.random()*(cr.height-br.height-8)+'px';b.style.transform=`rotate(${(Math.random()-.5)*20}deg)`;if(gt>=5)b.textContent='😅 Serius?';if(gt>=10)b.textContent='😭 Capek...';if(gt>=15)b.textContent='🤣 Mau aja!'}
+        function rbt(){const b=document.getElementById('bt');b.style.position='relative';b.style.left='0';b.style.top='0';b.style.transform='rotate(0)';b.textContent='Nggak...'}
+        function rst(){document.getElementById('ms').style.display='none';document.body.style.overflow='auto';['c2','cu','ck','cn','cu2'].forEach(id=>{const e=document.getElementById(id);e.style.display='none';e.classList.remove('in')});const c1=document.getElementById('c1');c1.style.display='block';c1.classList.remove('in');void c1.offsetWidth;c1.classList.add('in');c1.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('nama').value='';document.getElementById('umur').value='';document.getElementById('pw').textContent='';document.getElementById('kt').classList.remove('up');document.getElementById('ki').classList.remove('on');document.getElementById('pk').textContent='Klik kadonya buat buka!';document.getElementById('bl').style.display='block';o=false;u=1;g=0;nm='';um='';gt=0;rbt()}
+    </script>
+</body>
+</html>
